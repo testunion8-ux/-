@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo-приложение | Илья</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fa;
+            color: #1a1a2e;
+            transition: all 0.3s ease;
+        }
+
+        /* ========== ТЁМНАЯ ТЕМА ========== */
+        body.dark {
+            background: #1a1a2e;
+            color: #eee;
+        }
+
+        body.dark .header {
+            background: #16213e;
+            border-bottom: 1px solid #2d3a5e;
+        }
+
+        body.dark .logo a {
+            color: #eee;
+        }
+
+        body.dark .nav-menu a {
+            color: #ccc;
+        }
+
+        body.dark .nav-menu a:hover,
+        body.dark .nav-menu a.active {
+            color: #4a6cf7;
+        }
+
+        body.dark .detail-card {
+            background: #16213e;
+            border: 1px solid #2d3a5e;
+        }
+
+        body.dark .detail-image {
+            background: #2d3a5e;
+        }
+
+        body.dark .detail-image p {
+            color: #aaa;
+        }
+
+        body.dark .tech-list span {
+            background: #2d3a5e;
+            color: #eee;
+        }
+
+        body.dark .back-link {
+            color: #4a6cf7;
+        }
+
+        body.dark .features li {
+            color: #ccc;
+        }
+
+        body.dark .theme-btn {
+            background: #2d3a5e;
+            color: white;
+            border-color: #4a6cf7;
+        }
+
+        /* ========== КОНТЕЙНЕР ========== */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== ШАПКА ========== */
+        .header {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #1a1a2e;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #4a6cf7;
+        }
+
+        .theme-btn {
+            background: none;
+            border: 2px solid #ddd;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 30px;
+            transition: all 0.2s;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.05);
+            border-color: #4a6cf7;
+        }
+
+        /* ========== ДЕТАЛИ ПРОЕКТА ========== */
+        .detail {
+            padding: 60px 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: #4a6cf7;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .detail-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .detail-card h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .detail-card h3 {
+            margin: 25px 0 10px;
+            font-size: 20px;
+        }
+
+        .detail-image {
+            background: #e0e7ff;
+            padding: 40px;
+            text-align: center;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .detail-image i {
+            color: #4a6cf7;
+            margin-bottom: 10px;
+        }
+
+        .detail-image p {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .tech-list span {
+            background: #e0e7ff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .features {
+            margin: 15px 0 0 20px;
+        }
+
+        .features li {
+            margin: 8px 0;
+        }
+
+        /* ========== АДАПТИВ ========== */
+        @media (max-width: 700px) {
+            .nav-menu {
+                gap: 15px;
+            }
+            
+            .header .container {
+                flex-wrap: wrap;
+                gap: 15px;
+                justify-content: center;
+            }
+            
+            .detail-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Илья</a>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Обо мне</a></li>
+                    <li><a href="projects.html">Проекты</a></li>
+                </ul>
+            </nav>
+            <button id="themeBtn" class="theme-btn">🌙</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="detail">
+            <div class="container">
+                <a href="projects.html" class="back-link">← Назад к списку проектов</a>
+                
+                <div class="detail-card">
+                    <h1>Todo-приложение</h1>
+                    
+                    <div class="detail-image">
+                        <i class="fas fa-list-check fa-6x"></i>
+                        <p>Скриншот интерфейса приложения</p>
+                    </div>
+                    
+                    <h3>🎯 Цель проекта</h3>
+                    <p>Создать удобное приложение для управления задачами, которое поможет пользователям организовывать свой день и ничего не забывать.</p>
+                    
+                    <h3>📝 Суть проекта</h3>
+                    <p>Todo-приложение позволяет добавлять новые задачи, отмечать их как выполненные и удалять ненужные. Все задачи сохраняются в памяти браузера (LocalStorage), поэтому даже после закрытия страницы данные не теряются.</p>
+                    
+                    <h3>🛠 Использованные технологии</h3>
+                    <div class="tech-list">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>C++</span>
+                        <span>C#</span>
+                    </div>
+                    
+                    <h3>✨ Основные функции</h3>
+                    <ul class="features">
+                        <li>➕ Добавление новых задач</li>
+                        <li>✅ Отметка о выполнении</li>
+                        <li>🗑 Удаление задач</li>
+                        <li>💾 Автосохранение в браузере</li>
+                        <li>📱 Адаптивный дизайн</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // ========== ПЕРЕКЛЮЧЕНИЕ ТЕМЫ ==========
+        (function() {
+            const themeBtn = document.getElementById('themeBtn');
+            
+            if (themeBtn) {
+                // При загрузке проверяем сохранённую тему
+                const savedTheme = localStorage.getItem('theme');
+                
+                if (savedTheme === 'dark') {
+                    document.body.classList.add('dark');
+                    themeBtn.textContent = '☀️';
+                }
+                
+                // При клике переключаем тему
+                themeBtn.addEventListener('click', function() {
+                    if (document.body.classList.contains('dark')) {
+                        document.body.classList.remove('dark');
+                        localStorage.setItem('theme', 'light');
+                        themeBtn.textContent = '🌙';
+                    } else {
+                        document.body.classList.add('dark');
+                        localStorage.setItem('theme', 'dark');
+                        themeBtn.textContent = '☀️';
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
